@@ -1,3 +1,5 @@
+// use timestamps instead of adddedAt key (following best practice)
+// store mongoose model in a variable to make code readable, clean
 const mongoose = require("mongoose");
 
 const bookSchema = new mongoose.Schema({
@@ -13,10 +15,11 @@ const bookSchema = new mongoose.Schema({
     type: Boolean,
     default: true,
   },
-  addedAt: {
-    type: Date,
-    default: Date.now(),
-  },
-});
+  // addedAt: {
+  //   type: Date,
+  //   default: Date.now(),
+  // },
+},{timestamps:true});
 
-module.exports = mongoose.model("Book", bookSchema);
+const Book = mongoose.model("Book", bookSchema);
+module.exports = Book;
